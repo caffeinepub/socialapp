@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* ── Core palette – warm clean light theme ── */
+    --background: 0.99 0 0;
+    --foreground: 0.12 0.01 275;
+
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.01 275;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.01 275;
+
+    /* Primary: vivid coral-rose */
+    --primary: 0.58 0.22 12;
+    --primary-foreground: 1 0 0;
+
+    /* Secondary: warm light blush */
+    --secondary: 0.96 0.01 12;
+    --secondary-foreground: 0.25 0.04 12;
+
+    /* Muted */
+    --muted: 0.96 0.005 280;
+    --muted-foreground: 0.52 0.02 275;
+
+    /* Accent: golden-amber */
+    --accent: 0.82 0.16 70;
+    --accent-foreground: 0.12 0.01 275;
+
+    /* Destructive */
+    --destructive: 0.58 0.23 25;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.91 0.005 275;
+    --input: 0.91 0.005 275;
+    --ring: 0.58 0.22 12;
+
+    /* Story gradient stops */
+    --story-ring-1: 0.72 0.22 30;
+    --story-ring-2: 0.62 0.24 350;
+
+    /* Chart */
+    --chart-1: 0.58 0.22 12;
+    --chart-2: 0.72 0.18 55;
+    --chart-3: 0.65 0.18 300;
+    --chart-4: 0.68 0.19 200;
+    --chart-5: 0.55 0.19 150;
+
+    /* Sidebar */
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.12 0.01 275;
+    --sidebar-primary: 0.58 0.22 12;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.96 0.005 280;
+    --sidebar-accent-foreground: 0.12 0.01 275;
+    --sidebar-border: 0.91 0.005 275;
+    --sidebar-ring: 0.58 0.22 12;
+  }
+
+  .dark {
+    --background: 0.09 0.005 275;
+    --foreground: 0.97 0 0;
+
+    --card: 0.14 0.007 275;
+    --card-foreground: 0.97 0 0;
+
+    --popover: 0.14 0.007 275;
+    --popover-foreground: 0.97 0 0;
+
+    --primary: 0.62 0.23 12;
+    --primary-foreground: 1 0 0;
+
+    --secondary: 0.2 0.01 275;
+    --secondary-foreground: 0.97 0 0;
+
+    --muted: 0.2 0.01 275;
+    --muted-foreground: 0.6 0.01 275;
+
+    --accent: 0.82 0.16 70;
+    --accent-foreground: 0.09 0.005 275;
+
+    --destructive: 0.62 0.23 25;
+    --destructive-foreground: 1 0 0;
+
+    --border: 0.22 0.008 275;
+    --input: 0.22 0.008 275;
+    --ring: 0.62 0.23 12;
+
+    --chart-1: 0.62 0.23 12;
+    --chart-2: 0.75 0.18 55;
+    --chart-3: 0.68 0.18 300;
+    --chart-4: 0.7 0.19 200;
+    --chart-5: 0.6 0.19 150;
+
+    --sidebar: 0.14 0.007 275;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.62 0.23 12;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.2 0.01 275;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.22 0.008 275;
+    --sidebar-ring: 0.62 0.23 12;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Story ring gradient */
+.story-ring {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--story-ring-1)),
+    oklch(var(--story-ring-2))
+  );
+}
+
+/* Instagram-style gradient text */
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    oklch(0.62 0.23 12),
+    oklch(0.58 0.22 320)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Reel snap container */
+.snap-mandatory-y {
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-start {
+  scroll-snap-align: start;
+}
+
+/* Hide scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bottom nav safe area */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
